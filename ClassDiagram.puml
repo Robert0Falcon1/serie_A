@@ -1,0 +1,45 @@
+@startuml
+title Lega Calcistica (MySQL - 4 tabelle)
+skinparam classAttributeIconSize 0
+
+class Squadre {
+  - id_squadra: INT <<PK>>
+  - nome: VARCHAR
+  - citta: VARCHAR
+  - anno_fondazione: INT
+}
+class Giocatori {
+  - id_giocatore: INT <<PK>>
+  - nome: VARCHAR
+  - ruolo: VARCHAR
+  - numero_maglia: INT
+  - data_nascita: DATE
+  - id_squadra: INT <<FK>>
+}
+class Partite {
+  - id_partita: INT <<PK>>
+  - data_partita: DATETIME
+  - id_squadra_casa: INT <<FK>>
+  - id_squadra_ospite: INT <<FK>>
+  - gol_casa: INT
+  - gol_ospite: INT
+  - stato: ENUM  'programmata, giocata
+}
+class Presenze {
+  - id_presenza: INT <<PK>>
+  - id_partita: INT <<FK>>
+  - id_giocatore: INT <<FK>>
+  - minuti_giocati: INT
+  - gol_segnati: INT
+  - ammonizione: BOOLEAN
+  - espulsione: BOOLEAN
+}
+
+' RELAZIONI (FK)
+Squadre "1" -- "N" Giocatori : id_squadra
+Squadre "1" -- "N" Partite : id_squadra_casa
+Squadre "1" -- "N" Partite : id_squadra_ospite
+Partite "1" -- "N" Presenze : id_partita
+Giocatori "1" -- "N" Presenze : id_giocatore
+
+@enduml
